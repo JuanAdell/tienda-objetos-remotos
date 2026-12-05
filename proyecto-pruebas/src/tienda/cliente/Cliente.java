@@ -1,9 +1,11 @@
 package tienda.cliente;
 
+import java.io.Console;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -19,7 +21,8 @@ import tienda.api.UsuariosRemoto;
  */
 public class Cliente {
 
-    private static final Scanner teclado = new Scanner(System.in);
+    private static final Console consola = System.console();
+    private static final Scanner teclado = consola == null ? new Scanner(System.in) : null;
 
     private static UsuariosRemoto usuarios;
     private static ProductosRemoto productos;
@@ -84,7 +87,7 @@ public class Cliente {
 
     private static void login() throws RemoteException {
         String u = leer("Usuario: ");
-        String p = leer("Password: ");
+        String p = leerPassword("Password: ");
         Resultado r = usuarios.doUserLogin(u, p);
         System.out.println((r.isOk() ? "[OK] " : "[ERROR] ") + r.getMensaje());
         if (r.isOk()) {
@@ -95,7 +98,7 @@ public class Cliente {
 
     private static void registro() throws RemoteException {
         String u = leer("Nombre de usuario (alfanumerico): ");
-        String p = leer("Password (min 8, 1 mayuscula, 1 digito, 1 de * & %): ");
+        String p = leerPassword("Password (min 8, 1 mayuscula, 1 digito, 1 de * & %): ");
         String e = leer("Email: ");
         String ec = leer("Confirmar email: ");
         String t = leer("Telefono (min 9 digitos): ");
@@ -158,7 +161,22 @@ public class Cliente {
     }
 
     private static String leer(String texto) {
+        if (consola != null) return consola.readLine("%s", texto);
         System.out.print(texto);
         return teclado.hasNextLine() ? teclado.nextLine() : null;
+    }
+
+    private static String leerPassword(String texto) {
+        if (consola == null) {
+            System.err.println("Sin consola interactiva. Si escribes aqui, la password puede quedar visible.");
+            return leer(texto);
+        }
+        char[] caracteres = consola.readPassword("%s", texto);
+        if (caracteres == null) return null;
+        try {
+            return new String(caracteres);
+        } finally {
+            Arrays.fill(caracteres, '\0');
+        }
     }
 }

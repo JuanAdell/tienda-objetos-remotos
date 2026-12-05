@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/proyecto-pruebas/proyecto-pruebas.iml" filepath="$PROJECT_DIR$/proyecto-pruebas/proyecto-pruebas.iml" />
+      <module fileurl="file://$PROJECT_DIR$/proyecto-remoto/proyecto-remoto.iml" filepath="$PROJECT_DIR$/proyecto-remoto/proyecto-remoto.iml" />
+    </modules>
+  </component>
+</project>

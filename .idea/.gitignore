@@ -8,3 +8,9 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+/README.me
+/AGENTS.md
+/tsconfig.json
+/package.json
+/bun.lock
